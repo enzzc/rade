@@ -24,6 +24,9 @@ var version = "dev"
 const usage = `usage: rade <command> [flags]
 
 commands:
+  serve       run the registry
+  token       make a token for a new user
+  auth        show auth.json (-set FILE validates and uploads one)
   probe       check that the bucket supports everything rade needs
   lifecycle   show the bucket's lifecycle rules (-apply adds rade's)
   version     print the version
@@ -55,6 +58,12 @@ func run(ctx context.Context, args []string, getenv func(string) string, out io.
 		return flag.ErrHelp
 	}
 	switch cmd, args := args[0], args[1:]; cmd {
+	case "serve":
+		return runServe(ctx, args, getenv)
+	case "token":
+		return runToken(args, out)
+	case "auth":
+		return runAuth(ctx, args, getenv, out)
 	case "probe":
 		return runProbe(ctx, args, getenv, out)
 	case "lifecycle":

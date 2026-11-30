@@ -50,3 +50,15 @@ jobs:
           go-version-file: go.mod
       - name: S3 tests
         run: test/s3/run.sh
+
+  # rade serve over SeaweedFS, driven by the docker and podman clients.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: End-to-end test
+        run: test/e2e/run.sh

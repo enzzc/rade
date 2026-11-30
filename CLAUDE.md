@@ -14,6 +14,9 @@ S3-compatible bucket. See README.md for the design and status.
 - Standard library first. Dependencies: the AWS SDK for Go v2 (`aws`,
   `credentials`, `service/s3`, and smithy-go, which it pulls in). Nothing
   else without a good reason.
+- Registry behaviour is checked against real clients, not just the spec:
+  anything touching auth, uploads or manifests needs `test/e2e/run.sh` to
+  pass.
 - Code outside `internal/storage` uses the `storage.Storage` interface, never
   the SDK. `storage.Memory` stands in for S3 in unit tests; it enforces the
   S3 rules the registry relies on.
@@ -40,3 +43,5 @@ golangci-lint run ./...
 ```
 
 S3 tests against versitygw and SeaweedFS (needs Docker): `test/s3/run.sh`.
+End to end with the docker and podman clients (needs both):
+`test/e2e/run.sh`.
